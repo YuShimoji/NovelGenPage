@@ -1,0 +1,23 @@
+﻿{
+  "modelType": "linear",
+  "startNode": "start",
+  "flags": {},
+  "resources": {},
+  "nodes": {
+    "start": {
+      "text": "旅の始まり。",
+      "choices": [
+        { "text": "進む", "nextNode": "scene1" }
+      ]
+    },
+    "scene1": {
+      "text": "林道を抜ける。",
+      "choices": [
+        { "text": "さらに進む", "nextNode": "end" }
+      ]
+    },
+    "end": {
+      "text": "おしまい。"
+    }
+  }
+}

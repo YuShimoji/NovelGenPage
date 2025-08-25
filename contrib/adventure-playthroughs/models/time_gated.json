@@ -1,0 +1,36 @@
+﻿{
+  "modelType": "time_gated",
+  "startNode": "start",
+  "flags": {},
+  "resources": {},
+  "nodes": {
+    "start": {
+      "text": "街の宿屋。時刻により行ける場所が変わる。",
+      "choices": [
+        {
+          "text": "夜の市場へ行く",
+          "conditions": [ { "type": "timeBetween", "start": "18:00", "end": "23:59" } ],
+          "nextNode": "nightMarket"
+        },
+        {
+          "text": "昼の広場へ行く",
+          "conditions": [ { "type": "timeBetween", "start": "09:00", "end": "17:59" } ],
+          "nextNode": "square"
+        },
+        { "text": "部屋で待つ（時間経過を想定）", "nextNode": "start" }
+      ]
+    },
+    "nightMarket": {
+      "text": "提灯の灯りが並ぶ夜市。",
+      "choices": [
+        { "text": "宿へ戻る", "nextNode": "start" }
+      ]
+    },
+    "square": {
+      "text": "人で賑わう昼の広場。",
+      "choices": [
+        { "text": "宿へ戻る", "nextNode": "start" }
+      ]
+    }
+  }
+}

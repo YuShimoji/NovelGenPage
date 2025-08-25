@@ -1,0 +1,39 @@
+﻿{
+  "modelType": "branching_flags",
+  "startNode": "start",
+  "flags": { "hasKey": false, "openedDoor": false },
+  "resources": {},
+  "nodes": {
+    "start": {
+      "text": "古い館の入口に立っている。",
+      "choices": [
+        { "text": "鍵を探す", "effects": [ { "type": "setFlag", "flag": "hasKey", "value": true } ], "nextNode": "hall" },
+        { "text": "扉を調べる", "nextNode": "locked" }
+      ]
+    },
+    "locked": {
+      "text": "扉は鍵がかかっている。",
+      "choices": [
+        { "text": "戻る", "nextNode": "start" }
+      ]
+    },
+    "hall": {
+      "text": "広間に戻ってきた。鍵は手に入った。",
+      "choices": [
+        {
+          "text": "扉を開ける",
+          "conditions": [ { "type": "flagEquals", "flag": "hasKey", "value": true } ],
+          "effects": [ { "type": "setFlag", "flag": "openedDoor", "value": true } ],
+          "nextNode": "secret"
+        },
+        { "text": "もう一度見回す", "nextNode": "start" }
+      ]
+    },
+    "secret": {
+      "text": "隠し部屋を発見した。物語は大きく動き出す。",
+      "choices": [
+        { "text": "終える", "end": true }
+      ]
+    }
+  }
+}

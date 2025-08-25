@@ -1,0 +1,124 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schema/playthrough.schema.json",
+  "title": "Adventure Playthrough Model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["modelType", "startNode", "nodes"],
+  "properties": {
+    "modelType": {
+      "type": "string",
+      "enum": ["linear", "branching_flags", "time_gated", "resource_management"]
+    },
+    "startNode": { "type": "string" },
+    "flags": {
+      "type": "object",
+      "description": "初期フラグ状態（flag -> boolean）",
+      "additionalProperties": { "type": "boolean" },
+      "default": {}
+    },
+    "resources": {
+      "type": "object",
+      "description": "初期リソース状態（resource -> number）",
+      "additionalProperties": { "type": "number" },
+      "default": {}
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": { "type": "string" },
+          "timeWindow": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start", "end"],
+            "properties": {
+              "start": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+              "end":   { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" }
+            }
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "nextNode": { "type": "string" },
+                "end": { "type": "boolean", "default": false },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["type", "flag", "value"],
+                        "properties": {
+                          "type": { "const": "flagEquals" },
+                          "flag": { "type": "string" },
+                          "value": { "type": "boolean" }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["type", "resource", "value"],
+                        "properties": {
+                          "type": { "const": "resourceGTE" },
+                          "resource": { "type": "string" },
+                          "value": { "type": "number" }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["type", "start", "end"],
+                        "properties": {
+                          "type": { "const": "timeBetween" },
+                          "start": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+                          "end":   { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["type", "flag", "value"],
+                        "properties": {
+                          "type": { "const": "setFlag" },
+                          "flag": { "type": "string" },
+                          "value": { "type": "boolean" }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["type", "resource", "delta"],
+                        "properties": {
+                          "type": { "const": "addResource" },
+                          "resource": { "type": "string" },
+                          "delta": { "type": "number" }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

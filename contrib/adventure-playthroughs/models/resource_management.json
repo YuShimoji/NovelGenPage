@@ -1,0 +1,47 @@
+﻿{
+  "modelType": "resource_management",
+  "startNode": "start",
+  "flags": { "hasSword": false },
+  "resources": { "coins": 3 },
+  "nodes": {
+    "start": {
+      "text": "商店街に来た。財布の中身: coins=3。",
+      "choices": [
+        {
+          "text": "パンを買う (-1 coin)",
+          "conditions": [ { "type": "resourceGTE", "resource": "coins", "value": 1 } ],
+          "effects": [ { "type": "addResource", "resource": "coins", "delta": -1 } ],
+          "nextNode": "ateBread"
+        },
+        {
+          "text": "剣を買う (-3 coins)",
+          "conditions": [ { "type": "resourceGTE", "resource": "coins", "value": 3 } ],
+          "effects": [
+            { "type": "addResource", "resource": "coins", "delta": -3 },
+            { "type": "setFlag", "flag": "hasSword", "value": true }
+          ],
+          "nextNode": "armed"
+        },
+        { "text": "そのまま冒険へ出る", "nextNode": "field" }
+      ]
+    },
+    "ateBread": {
+      "text": "パンを食べて元気が出た。coinsが減った。",
+      "choices": [
+        { "text": "店に戻る", "nextNode": "start" }
+      ]
+    },
+    "armed": {
+      "text": "剣を手に入れた。心強い。",
+      "choices": [
+        { "text": "店に戻る", "nextNode": "start" }
+      ]
+    },
+    "field": {
+      "text": "野原に出た。剣があると安全かもしれない。",
+      "choices": [
+        { "text": "終了する", "end": true }
+      ]
+    }
+  }
+}
