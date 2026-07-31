@@ -153,12 +153,30 @@ class SimpleEditor {
       if (container && container.firstChild) {
         container.innerHTML = '';
       }
+
+      // 正規のツールバーコンテナを特定
+      // HTML構造から、#toolbar-container, #toolbar, #editor-toolbar などが想定される
+      const validToolbars = [
+        document.getElementById('toolbar-container'),
+        document.getElementById('toolbar'),
+        document.getElementById('editor-toolbar')
+      ].filter(Boolean);
+
       // 画面内の重複した .ql-toolbar / .ql-container を除去（ただし現在のcontainer配下はクリア済み）
       document.querySelectorAll('.ql-toolbar, .ql-container').forEach((el) => {
-        // 目視確認用: 編集パネル内のもの以外や重複生成されたものを削除
-        if (!container.contains(el)) {
-          el.remove();
-        }
+        // コンテナ自身は対象外（.ql-containerがついている場合がある）
+        if (el === container) return;
+
+        // 正規のツールバー、またはその子要素なら削除しない
+        const isValid = validToolbars.some(tb => tb === el || tb.contains(el));
+        if (isValid) return;
+
+        // コンテナ内の要素なら削除しない
+        if (container.contains(el)) return;
+
+        // それ以外は削除
+        console.warn('Removing orphaned Quill element:', el);
+        el.remove();
       });
     } catch (e) {
       console.warn('cleanupEditorDom failed', e);
